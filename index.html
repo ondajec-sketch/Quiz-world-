@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIDDLE ROYALE — Academic Edition</title>
+<style>
+:root{--bg:#080b16;--panel:#11182a;--panel2:#17213a;--text:#f4f7ff;--muted:#aab5d0;--cyan:#35e0ff;--purple:#a78bfa;--green:#49e3a2;--red:#ff6b81}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17234a,#080b16 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293454;gap:12px;flex-wrap:wrap}
+.logo{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}
+header small{color:var(--muted)}main{width:min(1100px,92%);margin:28px auto}
+.panel{background:linear-gradient(145deg,var(--panel),#0e1425);border:1px solid #293454;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #0005}
+h1,h2,h3{margin-top:0}h1{font-size:clamp(25px,5vw,40px)}p{color:var(--muted);line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel2);padding:16px;border-radius:13px}.stat strong{display:block;font-size:25px;color:var(--cyan);margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #354365;background:#0a1020;color:var(--text);font-size:15px}
+button{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(90deg,#20c9e8,#8b75f5);color:#07101c;font-weight:800;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:#253452;color:var(--text)}button.danger{background:#6d263b;color:white}button:disabled{opacity:.5;cursor:not-allowed}
+.subjects{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#1c2945;border:1px solid #34466d;padding:7px 10px;border-radius:20px;color:#dce7ff;font-size:13px}
+.question{font-size:21px;line-height:1.45;margin:16px 0}.answers{display:grid;gap:10px}.answer{padding:14px;text-align:left;background:#1a2743;color:white;border:1px solid #34466d;border-radius:11px}.answer:hover{border-color:var(--cyan)}.answer.correct{background:#124a3b;border-color:var(--green)}.answer.wrong{background:#512438;border-color:var(--red)}
+.progress{height:9px;background:#26324e;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0}
+.hidden{display:none!important}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #293454;text-align:left}th{color:var(--cyan)}
+.notice{padding:12px;background:#1b2c49;border-radius:10px;color:#dce7ff;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:600px){.panel{padding:16px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="logo">RIDDLE <span>ROYALE</span></div><small>ACADEMIC EDITION · KNOWLEDGE IS POWER</small></header>
+<main>
+<section id="home" class="panel">
+<h1>Welcome to the Arena</h1>
+<p>Challenge yourself across six academic subjects. Earn points, build your rank and improve your knowledge.</p>
+<div class="stats">
+ <div class="stat">Question bank<strong id="bankCount">0 / 4,000</strong></div>
+ <div class="stat">Your points<strong id="homePoints">0</strong></div>
+ <div class="stat">Your rank<strong id="homeRank">Unranked</strong></div>
+ <div class="stat">Players<strong id="playerCount">1</strong></div>
+</div>
+<div class="subjects">
+ <span class="tag">Chemistry · 667</span><span class="tag">Mathematics · 667</span><span class="tag">Physics · 667</span>
+ <span class="tag">Biology · 667</span><span class="tag">Computer Science · 666</span><span class="tag">English · 666</span>
+</div>
+<div class="grid" style="margin-top:20px">
+ <div><label for="playerName">Player name</label><input id="playerName" maxlength="24" placeholder="Enter your username"></div>
+ <div><label for="level">Academic level</label><select id="level"><option>Primary School</option><option>Junior Secondary School</option><option>Senior Secondary School</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>Mixed Levels</option></select></div>
+ <div><label for="subject">Subject</label><select id="subject"><option>All Subjects</option><option>Chemistry</option><option>Mathematics</option><option>Physics</option><option>Biology</option><option>Computer Science</option><option>English</option></select></div>
+ <div><label for="difficulty">Difficulty</label><select id="difficulty"><option>All</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Expert</option></select></div>
+ <div><label for="amount">Questions per game</label><select id="amount"><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select></div>
+ <div><label for="mode">Game mode</label><select id="mode"><option>Individual</option><option>Room challenge (same device demo)</option></select></div>
+</div>
+<button id="startBtn">START GAME</button><button class="secondary" id="leaderBtn">LEADERBOARD</button><button class="secondary" id="adminBtn">ADMIN PANEL</button>
+<p class="notice">The 4,000-question capacity is ready. Import your full question bank in the Admin Panel using the JSON format/template. Questions are stored in this browser until you connect an online database.</p>
+</section>
+
+<section id="game" class="panel hidden">
+<div class="row"><span id="gameMeta" class="tag"></span><strong>Points: <span id="gamePoints">0</span></strong><strong>Time: <span id="timer">20</span>s</strong></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="row"><span id="questionNo" class="muted"></span><span id="difficultyTag" class="tag"></span></div>
+<div id="questionText" class="question"></div><div id="answers" class="answers"></div>
+<p id="feedback" aria-live="polite"></p><button id="nextBtn" class="hidden">NEXT QUESTION</button><button id="quitBtn" class="secondary">QUIT GAME</button>
+</section>
+
+<section id="result" class="panel hidden">
+<h2>Game completed!</h2><h1 id="finalScore">0 points</h1><p id="resultText"></p><button id="againBtn">PLAY AGAIN</button><button class="secondary" id="resultHomeBtn">HOME</button>
+</section>
+
+<section id="leaderboard" class="panel hidden">
+<div class="row"><h2>Leaderboard</h2><button class="secondary" id="leaderHomeBtn">BACK</button></div>
+<table><thead><tr><th>Rank</th><th>Player</th><th>Points</th></tr></thead><tbody id="leaderRows"></tbody></table>
+</section>
+
+<section id="admin" class="panel hidden">
+<div class="row"><h2>Admin question manager</h2><button class="secondary" id="adminHomeBtn">BACK</button></div>
+<div id="adminLogin"><p>Enter the demo admin password to manage the question bank.</p><label for="adminPassword">Admin password</label><input type="password" id="adminPassword" placeholder="Password"><button id="loginBtn">LOGIN</button><p class="muted">Demo password: RRADMIN2026. Replace this with secure server-side authentication before publishing.</p></div>
+<div id="adminTools" class="hidden">
+ <div class="stats"><div class="stat">Loaded questions<strong id="adminCount">0</strong></div><div class="stat">Remaining capacity<strong id="remainingCount">4,000</strong></div></div>
+ <h3>Import question bank</h3>
+ <p>Upload a JSON file containing an array of question objects. The importer checks required fields and rejects duplicate IDs.</p>
+ <input type="file" id="bankFile" accept=".json,application/json">
+ <button id="importBtn">IMPORT JSON BANK</button><button class="secondary" id="templateBtn">DOWNLOAD JSON TEMPLATE</button>
+ <p id="importStatus" class="notice">Maximum supported bank size: 4,000 questions.</p>
+ <h3>Add one question manually</h3>
+ <div class="grid">
+  <div><label>Subject</label><select id="newSubject"><option>Chemistry</option><option>Mathematics</option><option>Physics</option><option>Biology</option><option>Computer Science</option><option>English</option></select></div>
+  <div><label>Academic level</label><select id="newLevel"><option>Primary School</option><option>Junior Secondary School</option><option>Senior Secondary School</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option></select></div>
+  <div><label>Difficulty</label><select id="newDifficulty"><option>Easy</option><option>Medium</option><option>Hard</option><option>Expert</option></select></div>
+  <div><label>Correct option number (1–4)</label><select id="newCorrect"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div>
+ </div>
+ <label>Question</label><textarea id="newQuestion" rows="2" placeholder="Type the question"></textarea>
+ <div class="grid"><div><label>Option 1</label><input id="opt0"></div><div><label>Option 2</label><input id="opt1"></div><div><label>Option 3</label><input id="opt2"></div><div><label>Option 4</label><input id="opt3"></div></div>
+ <label>Explanation (optional)</label><textarea id="newExplanation" rows="2"></textarea>
+ <button id="addQuestionBtn">ADD QUESTION</button><button class="danger" id="clearBankBtn">CLEAR QUESTION BANK</button>
+</div>
+</section>
+</main>
+<footer>RIDDLE ROYALE Academic Edition · Local prototype · Connect Firebase or another secure backend for real online multiplayer.</footer>
+<script>
+const MAX_QUESTIONS=4000, ADMIN_PASSWORD="RRADMIN2026";
+const starter=[
+{ id:"bio001",subject:"Biology",level:"Senior Secondary School",difficulty:"Easy",question:"Which organelle is known as the powerhouse of the cell?",options:["Nucleus","Mitochondrion","Ribosome","Golgi apparatus"],answer:1,explanation:"Mitochondria release usable energy through cellular respiration."},
+{ id:"chem001",subject:"Chemistry",level:"Senior Secondary School",difficulty:"Easy",question:"What is the chemical symbol for sodium?",options:["S","So","Na","N"],answer:2,explanation:"Na comes from the Latin name natrium."},
+{ id:"math001",subject:"Mathematics",level:"Junior Secondary School",difficulty:"Easy",question:"What is 12 × 8?",options:["86","96","108","98"],answer:1,explanation:"12 multiplied by 8 equals 96."},
+{ id:"phy001",subject:"Physics",level:"Senior Secondary School",difficulty:"Easy",question:"What is the SI unit of force?",options:["Joule","Watt","Newton","Pascal"],answer:2,explanation:"Force is measured in newtons (N)."},
+{ id:"cs001",subject:"Computer Science",level:"Junior Secondary School",difficulty:"Easy",question:"What does CPU stand for?",options:["Central Processing Unit","Computer Personal Utility","Control Program Unit","Central Power Utility"],answer:0,explanation:"The CPU executes instructions in a computer."},
+{ id:"eng001",subject:"English",level:"Junior Secondary School",difficulty:"Easy",question:"Which word is a synonym of 'rapid'?",options:["Slow","Quick","Quiet","Weak"],answer:1,explanation:"Rapid means fast or quick."}
+];
+let bank=load("rr_bank",starter),scores=load("rr_scores",[]),current=[],index=0,score=0,timeLeft=20,timerId=null,locked=false,player="";
+function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch{return fallback}}
+function save(){localStorage.setItem("rr_bank",JSON.stringify(bank));localStorage.setItem("rr_scores",JSON.stringify(scores))}
+function show(id){["home","game","result","leaderboard","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function updateStats(){document.getElementById("bankCount").textContent=bank.length.toLocaleString()+" / 4,000";document.getElementById("adminCount").textContent=bank.length.toLocaleString();document.getElementById("remainingCount").textContent=(MAX_QUESTIONS-bank.length).toLocaleString();document.getElementById("homePoints").textContent=(scores.find(s=>s.name===player)?.points||0).toLocaleString();document.getElementById("playerCount").textContent=new Set(scores.map(s=>s.name)).size||1;let rank=scores.slice().sort((a,b)=>b.points-a.points).findIndex(s=>s.name===player);document.getElementById("homeRank").textContent=rank<0?"Unranked":"#"+(rank+1)}
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function startGame(){player=document.getElementById("playerName").value.trim()||"Player";const subj=document.getElementById("subject").value,diff=document.getElementById("difficulty").value,level=document.getElementById("level").value;let pool=bank.filter(q=>(subj==="All Subjects"||q.subject===subj)&&(diff==="All"||q.difficulty===diff)&&(level==="Mixed Levels"||q.level===level));if(!pool.length){alert("No questions match these filters. Import more questions or choose different filters.");return}current=shuffle(pool).slice(0,Math.min(+document.getElementById("amount").value,pool.length));index=0;score=0;show("game");renderQuestion()}
+function renderQuestion(){clearInterval(timerId);locked=false;timeLeft=20;const q=current[index];document.getElementById("gameMeta").textContent=q.subject+" · "+q.level;document.getElementById("gamePoints").textContent=score;document.getElementById("timer").textContent=timeLeft;document.getElementById("questionNo").textContent=`Question ${index+1} of ${current.length}`;document.getElementById("difficultyTag").textContent=q.difficulty;document.getElementById("questionText").textContent=q.question;document.getElementById("progressBar").style.width=(index/current.length*100)+"%";document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");let box=document.getElementById("answers");box.innerHTML="";q.options.forEach((op,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+op;b.onclick=()=>choose(i);box.appendChild(b)});timerId=setInterval(()=>{timeLeft--;document.getElementById("timer").textContent=timeLeft;if(timeLeft<=0)choose(-1)},1000)}
+function choose(n){if(locked)return;locked=true;clearInterval(timerId);let q=current[index],correct=n===q.answer;let buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");else if(i===n)b.classList.add("wrong")});let base={Easy:10,Medium:20,Hard:30,Expert:50}[q.difficulty]||10;if(correct){let earned=base+Math.max(0,timeLeft);score+=earned;document.getElementById("feedback").textContent=`Correct! +${earned} points. ${q.explanation||""}`}else document.getElementById("feedback").textContent=`Not quite. Correct answer: ${q.options[q.answer]}. ${q.explanation||""}`;document.getElementById("gamePoints").textContent=score;document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=index===current.length-1?"SEE RESULTS":"NEXT QUESTION"}
+function nextQuestion(){index++;if(index>=current.length){finishGame();return}renderQuestion()}
+function finishGame(){clearInterval(timerId);let old=scores.find(s=>s.name===player);if(old)old.points+=score;else scores.push({name:player,points:score});save();document.getElementById("finalScore").textContent=score+" points";document.getElementById("resultText").textContent=`Well played, ${player}! You answered ${current.length} questions.`;updateStats();show("result")}
+function showLeaders(){let rows=scores.slice().sort((a,b)=>b.points-a.points).slice(0,20);document.getElementById("leaderRows").innerHTML=rows.length?rows.map((s,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(s.name)}</td><td>${s.points.toLocaleString()}</td></tr>`).join(""):"<tr><td colspan='3'>No scores yet. Play a game to appear here.</td></tr>";show("leaderboard")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function validQuestion(q){return q&&typeof q.id==="string"&&["Chemistry","Mathematics","Physics","Biology","Computer Science","English"].includes(q.subject)&&typeof q.level==="string"&&["Primary School","Junior Secondary School","Senior Secondary School","100 Level","200 Level","300 Level","400 Level","500 Level"].includes(q.level)&&["Easy","Medium","Hard","Expert"].includes(q.difficulty)&&typeof q.question==="string"&&q.question.trim()&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(x=>typeof x==="string"&&x.trim())&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4}
+function downloadTemplate(){const sample=[{id:"chem002",subject:"Chemistry",level:"100 Level",difficulty:"Medium",question:"Write your question here.",options:["Option A","Option B","Option C","Option D"],answer:0,explanation:"Explain why option A is correct."}];const blob=new Blob([JSON.stringify(sample,null,2)],{type:"application/json"});downloadBlob(blob,"riddle-royale-question-template.json")}
+function downloadBlob(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("startBtn").onclick=startGame;document.getElementById("nextBtn").onclick=nextQuestion;document.getElementById("quitBtn").onclick=()=>{clearInterval(timerId);show("home")};document.getElementById("leaderBtn").onclick=showLeaders;document.getElementById("leaderHomeBtn").onclick=()=>show("home");document.getElementById("adminBtn").onclick=()=>{show("admin");document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminTools").classList.add("hidden")};document.getElementById("adminHomeBtn").onclick=()=>show("home");document.getElementById("loginBtn").onclick=()=>{if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminTools").classList.remove("hidden");updateStats()}else alert("Incorrect password")};document.getElementById("templateBtn").onclick=downloadTemplate;
+document.getElementById("importBtn").onclick=async()=>{const file=document.getElementById("bankFile").files[0];if(!file){alert("Choose a JSON file first.");return}try{let data=JSON.parse(await file.text());if(!Array.isArray(data))throw Error("The JSON root must be an array.");let existing=new Set(bank.map(q=>q.id)),valid=[],bad=0;for(const q of data){if(validQuestion(q)&&!existing.has(q.id)){valid.push(q);existing.add(q.id)}else bad++}if(bank.length+valid.length>MAX_QUESTIONS)throw Error("Import would exceed the 4,000-question limit.");bank.push(...valid);save();updateStats();document.getElementById("importStatus").textContent=`Imported ${valid.length} questions. Skipped ${bad} invalid or duplicate entries. Total: ${bank.length}.`}catch(e){document.getElementById("importStatus").textContent="Import failed: "+e.message}};
+document.getElementById("addQuestionBtn").onclick=()=>{let q={id:"q_"+Date.now(),subject:document.getElementById("newSubject").value,level:document.getElementById("newLevel").value,difficulty:document.getElementById("newDifficulty").value,question:document.getElementById("newQuestion").value.trim(),options:[0,1,2,3].map(i=>document.getElementById("opt"+i).value.trim()),answer:+document.getElementById("newCorrect").value,explanation:document.getElementById("newExplanation").value.trim()};if(!validQuestion(q)){alert("Complete the question and all four options.");return}if(bank.length>=MAX_QUESTIONS){alert("The bank already contains 4,000 questions.");return}bank.push(q);save();updateStats();document.getElementById("importStatus").textContent="Question added successfully.";document.getElementById("newQuestion").value="";[0,1,2,3].forEach(i=>document.getElementById("opt"+i).value="");docu
